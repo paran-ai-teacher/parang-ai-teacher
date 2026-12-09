@@ -1,458 +1,72 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI 과외 선생님 V1.0</title>
 
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;
- background:#f0f5ff;
- font-family:Arial,sans-serif;
- color:#172033;
-}
-header{
- background:#1746a2;
- color:white;
- text-align:center;
- padding:25px 15px;
-}
-main{
- max-width:700px;
- margin:auto;
- padding:16px;
-}
-.card{
- background:white;
- padding:20px;
- border-radius:15px;
- margin-bottom:15px;
- line-height:1.8;
-}
-button{
- width:100%;
- padding:15px;
- margin:6px 0;
- border:1px solid #ccd9ee;
- border-radius:12px;
- background:white;
- color:#1746a2;
- font-size:17px;
- cursor:pointer;
-}
-.primary{
- background:#1746a2;
- color:white;
-}
-.grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:10px;
-}
-.correct{background:#d1fae5}
-.wrong{background:#fee2e2}
-footer{
- text-align:center;
- padding:25px;
- color:#666;
-}
-</style>
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#1746a2">
+
+    <meta name="description"
+    content="파란 AI 교육연구소의 수능 대비 맞춤형 교육 플랫폼">
+
+    <title>AI 과외 선생님 | 파란 AI 교육연구소</title>
+
+    <link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
 
-<header>
-<h1>AI 과외 선생님</h1>
-<h3>PARAN AI TEACHER</h3>
-<p>대한민국 모든 학생에게<br>
-나만의 과외 선생님을</p>
-</header>
+    <header>
 
-<main id="screen"></main>
+        <p>PARAN AI EDUCATION</p>
 
-<footer>
-<b>파란 AI 교육연구소</b>
-<p>경제적 형편이 교육의 기회를<br>
-결정하지 않는 세상</p>
-<p>Version 1.0 체험판</p>
-</footer>
+        <h1>AI 과외 선생님</h1>
 
-<script>
+        <h3>PARAN AI TEACHER</h3>
 
-const subjects=[
- "국어","수학","영어","한국사",
- "통합사회","통합과학"
-];
+        <p>
+            대한민국 모든 학생에게<br>
+            나만의 과외 선생님을
+        </p>
 
-const questions=[
+        <span>2028학년도 수능 대비</span>
 
-{
- id:1,
- subject:"국어",
- passage:"독자가 느끼는 이해 수준과 실제 이해 수준은 일치하지 않을 수 있다. 따라서 독자는 자신의 이해 상태를 점검하고 필요한 경우 독서 전략을 수정해야 한다.",
- question:"윗글의 내용으로 가장 적절한 것은?",
- options:[
- "독자의 이해는 항상 정확하다.",
- "독서 전략은 변경할 필요가 없다.",
- "자신의 이해 상태를 점검할 필요가 있다.",
- "모든 독자는 동일한 전략을 사용한다.",
- "배경지식은 독서에 영향을 주지 않는다."
- ],
- answer:2,
- explanation:"독자는 실제 이해 수준과 자신이 판단한 이해 수준의 차이를 점검해야 한다."
-},
+    </header>
 
-{
- id:2,
- subject:"수학",
- passage:"등차수열의 첫째항은 3이고 공차는 4이다.",
- question:"이 수열의 제10항은?",
- options:["31","35","39","43","47"],
- answer:2,
- explanation:"일반항은 aₙ=3+(n-1)×4이다. 따라서 제10항은 3+9×4=39이다."
-},
+    <main id="screen">
 
-{
- id:3,
- subject:"영어",
- passage:"Success often depends not on avoiding failure, but on learning from it.",
- question:"윗글의 주제로 가장 적절한 것은?",
- options:[
- "실패를 피하는 방법",
- "실패를 통한 배움의 중요성",
- "경제적 성공의 조건",
- "경쟁의 필요성",
- "시간 관리의 중요성"
- ],
- answer:1,
- explanation:"성공은 실패를 피하는 것이 아니라 실패로부터 배우는 것에 달려 있다는 내용이다."
-},
+        <div class="card">
+            학습 프로그램을 불러오는 중입니다.
+        </div>
 
-{
- id:4,
- subject:"한국사",
- passage:"1960년 부정 선거에 저항하여 학생과 시민들이 민주주의 회복을 요구하였다.",
- question:"이 사건은 무엇인가?",
- options:[
- "3·1 운동","4·19 혁명",
- "6월 민주 항쟁","광주 학생 항일 운동",
- "5·18 민주화 운동"
- ],
- answer:1,
- explanation:"1960년 3·15 부정 선거를 계기로 4·19 혁명이 일어났다."
-},
+    </main>
 
-{
- id:5,
- subject:"통합사회",
- passage:"기술 발전으로 생산성이 증가했지만 사회 구성원 간 소득 격차가 확대되었다.",
- question:"이를 완화하기 위한 정책으로 적절한 것은?",
- options:[
- "교육 기회 제한",
- "사회보장제도 폐지",
- "기술 개발 전면 금지",
- "교육 기회 확대와 사회안전망 강화",
- "직업 전환 제한"
- ],
- answer:3,
- explanation:"교육 기회 확대와 사회안전망 강화는 기술 발전에 따른 불평등 완화에 도움이 될 수 있다."
-},
+    <footer>
 
-{
- id:6,
- subject:"통합과학",
- passage:"태양전지는 태양에서 오는 빛을 이용하여 전기를 생산한다.",
- question:"주요 에너지 전환 과정은?",
- options:[
- "화학 에너지 → 열에너지",
- "빛에너지 → 전기 에너지",
- "전기 에너지 → 빛에너지",
- "운동 에너지 → 핵에너지",
- "열에너지 → 화학 에너지"
- ],
- answer:1,
- explanation:"태양전지는 빛에너지를 전기 에너지로 전환한다."
-}
+        <h3>파란 AI 교육연구소</h3>
 
-];
+        <p>PARAN AI EDUCATION LAB</p>
 
-let records=[];
-let storageOK=true;
+        <p>
+            경제적 형편이 교육의 기회를<br>
+            결정하지 않는 세상
+        </p>
 
-try{
- records=JSON.parse(
- localStorage.getItem("paranStudyV1")||"[]"
- );
- if(!Array.isArray(records)) records=[];
-}catch(e){
- storageOK=false;
-}
+        <p>Version 1.2 체험판</p>
 
-let current=null;
-let answered=false;
+        <p>© 2026 PARAN AI EDUCATION</p>
 
-const screen=document.getElementById("screen");
+    </footer>
 
-function home(){
+    <script src="questions/korean.js"></script>
 
- const total=records.length;
- const correct=records.filter(r=>r.correct).length;
- const rate=total?Math.round(correct/total*100):0;
-
- screen.innerHTML=`
- <div class="card">
- <h2>오늘의 공부</h2>
- <p>2028학년도 수능 대비 체험 과정</p>
- <p>누적 풀이: ${total}회</p>
- <p>연습 정답률: ${rate}%</p>
- </div>
-
- <div class="grid">
-
- <button onclick="teacher()">
- 👨‍🏫<br>AI 과외 선생님
- </button>
-
- <button onclick="bank()">
- 📚<br>수능문제 은행
- </button>
-
- <button onclick="curriculum()">
- 🎓<br>정규 커리큘럼
- </button>
-
- <button onclick="exam()">
- 📝<br>전 과목 문제 연습
- </button>
-
- <button onclick="wrongNote()">
- 📕<br>나만의 오답노트
- </button>
-
- <button onclick="stats()">
- 📊<br>성적 분석
- </button>
-
- </div>
- `;
-}
-
-function bank(){
-
- screen.innerHTML=`
- <div class="card">
- <h2>수능문제 은행</h2>
- <p>공부할 과목을 선택하세요.</p>
- ${subjects.map(s=>
- `<button onclick="startSubject('${s}')">
- ${s}</button>`
- ).join("")}
- </div>
- <button onclick="home()">홈으로</button>
- `;
-}
-
-let queue=[];
-let position=0;
-
-function startSubject(subject){
- queue=questions.filter(q=>q.subject===subject);
- position=0;
- showQuestion();
-}
-
-function exam(){
- queue=[...questions];
- position=0;
- showQuestion();
-}
-
-function showQuestion(){
-
- if(position>=queue.length){
- stats();
- return;
- }
-
- current=queue[position];
- answered=false;
-
- screen.innerHTML=`
- <div class="card">
- <h2>${current.subject}</h2>
- <p>${position+1} / ${queue.length} 문항</p>
- <hr>
- <p>${current.passage}</p>
- <h3>${current.question}</h3>
-
- ${current.options.map((o,i)=>
- `<button id="option${i}"
- onclick="grade(${i})">
- ${"①②③④⑤"[i]} ${o}
- </button>`
- ).join("")}
-
- <div id="result"></div>
- </div>
-
- <button onclick="home()">홈으로</button>
- `;
-}
-
-function grade(selected){
-
- if(answered)return;
- answered=true;
-
- const correct=selected===current.answer;
-
- current.options.forEach((o,i)=>{
- document.getElementById("option"+i).disabled=true;
- });
-
- document.getElementById(
- "option"+current.answer
- ).classList.add("correct");
-
- if(!correct){
- document.getElementById(
- "option"+selected
- ).classList.add("wrong");
- }
-
- records.push({
- id:current.id,
- correct:correct,
- date:new Date().toISOString()
- });
-
- try{
- localStorage.setItem(
- "paranStudyV1",JSON.stringify(records)
- );
- }catch(e){
- storageOK=false;
- }
-
- document.getElementById("result").innerHTML=`
- <h2>${correct?"정답입니다!":"오답입니다."}</h2>
- <p>정답: ${"①②③④⑤"[current.answer]}</p>
- <p>${current.explanation}</p>
- ${storageOK?"":"<p>현재 브라우저에서는 기록을 영구 저장할 수 없습니다.</p>"}
- <button class="primary" onclick="next()">
- 다음 문제
- </button>
- `;
-}
-
-function next(){
- position++;
- showQuestion();
-}
-
-function wrongNote(){
-
- const ids=[...new Set(
- records.filter(r=>!r.correct).map(r=>r.id)
- )];
-
- const items=questions.filter(q=>ids.includes(q.id));
-
- screen.innerHTML=`
- <div class="card">
- <h2>나만의 오답노트</h2>
- ${items.length?items.map(q=>`
- <hr>
- <h3>${q.subject}</h3>
- <p>${q.question}</p>
- <p>정답: ${q.options[q.answer]}</p>
- <p>${q.explanation}</p>
- `).join(""):"아직 저장된 오답이 없습니다."}
- ${items.length?
- '<button class="primary" onclick="retryWrong()">오답 다시 풀기</button>'
- :""}
- </div>
- <button onclick="home()">홈으로</button>
- `;
-}
-
-function retryWrong(){
- const ids=records.filter(r=>!r.correct).map(r=>r.id);
- queue=questions.filter(q=>ids.includes(q.id));
- position=0;
- showQuestion();
-}
-
-function stats(){
-
- const total=records.length;
- const correct=records.filter(r=>r.correct).length;
- const rate=total?Math.round(correct/total*100):0;
-
- screen.innerHTML=`
- <div class="card">
- <h2>학습 성적 분석</h2>
- <p>전체 풀이: ${total}회</p>
- <p>정답: ${correct}회</p>
- <p>오답: ${total-correct}회</p>
- <h1>정답률 ${rate}%</h1>
- <hr>
- ${subjects.map(s=>{
- const ids=questions.filter(q=>q.subject===s).map(q=>q.id);
- const r=records.filter(x=>ids.includes(x.id));
- const c=r.filter(x=>x.correct).length;
- return `<p>${s}: ${r.length?
- Math.round(c/r.length*100)+"%":"미응시"}</p>`;
- }).join("")}
- <p>※ 연습 정답률이며 실제 수능 등급은 아닙니다.</p>
- </div>
- <button onclick="home()">홈으로</button>
- `;
-}
-
-function curriculum(){
-
- screen.innerHTML=`
- <div class="card">
- <h2>2028학년도 수능 커리큘럼</h2>
- <h3>국어</h3>
- <p>화법과 언어 · 독서와 작문 · 문학</p>
- <h3>수학</h3>
- <p>대수 · 미적분Ⅰ · 확률과 통계</p>
- <h3>영어</h3>
- <p>영어Ⅰ · 영어Ⅱ</p>
- <h3>한국사</h3>
- <p>한국사의 이해</p>
- <h3>통합사회</h3>
- <p>통합사회1 · 통합사회2</p>
- <h3>통합과학</h3>
- <p>통합과학1 · 통합과학2</p>
- </div>
- <button onclick="home()">홈으로</button>
- `;
-}
-
-function teacher(){
-
- screen.innerHTML=`
- <div class="card">
- <h2>AI 과외 선생님</h2>
- <p>안녕하세요! 파란 선생님입니다.</p>
- <p>현재는 학습 안내 체험판입니다.
- 실제 대화형 AI는 아직 연결되지 않았습니다.</p>
- <button onclick="bank()">과목별 문제 풀기</button>
- <button onclick="wrongNote()">틀린 문제 복습하기</button>
- <button onclick="stats()">나의 성적 확인하기</button>
- </div>
- <button onclick="home()">홈으로</button>
- `;
-}
-
-home();
-
-</script>
+    <script src="app.js"></script>
 
 </body>
+
 </html>
