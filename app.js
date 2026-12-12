@@ -972,3 +972,118 @@ if (questions.length === 0) {
     home();
 
 }
+// V1.5.1 학습 엔진 복구
+
+function startAll() {
+    queue = [...questions];
+    position = 0;
+    showQuestion();
+}
+
+function showQuestion() {
+
+    if (position >= queue.length) {
+        finishStudy();
+        return;
+    }
+
+    current = queue[position];
+    answered = false;
+
+    render(`
+        <div class="card">
+
+            <span class="badge">
+                ${current.subject} · ${current.unit}
+            </span>
+
+            <h2>${current.topic}</h2>
+
+            <p>
+                문제 ${position + 1} / ${queue.length}
+                · ${current.level}
+            </p>
+
+            <div class="progress">
+                <div class="progress-bar"
+                style="width:${position / queue.length * 100}%">
+                </div>
+            </div>
+
+            <div class="passage"
+            style="white-space:pre-wrap;">
+                ${current.passage || ""}
+            </div>
+
+            <h3>${current.question}</h3>
+
+            ${current.options.map((option, i) => `
+                <button
+                    id="option${i}"
+                    class="option"
+                    onclick="grade(${i})"
+                >
+                    ${numbers[i]} ${option}
+                </button>
+            `).join("")}
+
+            <button id="hintButton"
+            onclick="showHint()">
+                💡 힌트 보기
+            </button>
+
+            <div id="hintArea"></div>
+
+            <div id="result"></div>
+
+        </div>
+
+        <button onclick="home()">
+            홈으로
+        </button>
+    `);
+}
+
+function showHint() {
+
+    if (answered || !current) return;
+
+    document.getElementById("hintArea").innerHTML = `
+        <div class="explanation">
+            <h3>💡 파란 선생님의 힌트</h3>
+            <p>${current.hint || "문제를 다시 읽어 보세요."}</p>
+        </div>
+    `;
+}
+
+function finishStudy() {
+
+    render(`
+        <div class="card">
+
+            <h2>🎉 학습 완료</h2>
+
+            <p>${queue.length}문항의 학습을 완료했습니다.</p>
+
+            <p>오늘도 한 걸음 성장했습니다.</p>
+
+            <button class="primary"
+            onclick="stats()">
+                성적 분석 보기
+            </button>
+
+            <button onclick="wrongNote()">
+                오답노트 복습
+            </button>
+
+            <button onclick="bank()">
+                새로운 문제 학습
+            </button>
+
+            <button onclick="home()">
+                홈으로
+            </button>
+
+        </div>
+    `);
+}
