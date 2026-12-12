@@ -4,7 +4,10 @@
 // 학습 엔진
 // ========================================
 
-const questions = window.KOREAN_QUESTIONS || [];
+const questions = [
+    ...(window.KOREAN_QUESTIONS || []),
+    ...(window.MATH_QUESTIONS || [])
+];
 
 const STORAGE_KEY = "paranStudyV12";
 
@@ -174,12 +177,8 @@ function home() {
 
 function bank() {
 
-    const units = [...new Set(
-        questions.map(q => q.unit)
-    )];
-
-    const levels = [...new Set(
-        questions.map(q => q.level)
+    const subjects = [...new Set(
+        questions.map(q => q.subject)
     )];
 
     render(`
@@ -187,33 +186,32 @@ function bank() {
 
             <h2>수능문제 은행</h2>
 
-            <span class="badge">국어</span>
+            <span class="badge">
+                2028학년도 수능 대비
+            </span>
 
-            <p>등록 문제: ${questions.length}문항</p>
+            <p>전체 등록 문제: ${questions.length}문항</p>
+
+            <label for="subjectSelect">학습 과목</label>
+
+            <select id="subjectSelect"
+            onchange="updateBankFilters()">
+
+                ${subjects.map(s => `
+                    <option value="${s}">${s}</option>
+                `).join("")}
+
+            </select>
+
+            <p id="subjectCount"></p>
 
             <label for="unitSelect">학습 영역</label>
 
-            <select id="unitSelect">
-
-                <option value="전체">전체 영역</option>
-
-                ${units.map(u =>
-                    `<option value="${u}">${u}</option>`
-                ).join("")}
-
-            </select>
+            <select id="unitSelect"></select>
 
             <label for="levelSelect">난이도</label>
 
-            <select id="levelSelect">
-
-                <option value="전체">전체 난이도</option>
-
-                ${levels.map(l =>
-                    `<option value="${l}">${l}</option>`
-                ).join("")}
-
-            </select>
+            <select id="levelSelect"></select>
 
             <button class="primary"
             onclick="startFiltered()">
@@ -224,11 +222,49 @@ function bank() {
 
         <button onclick="home()">홈으로</button>
     `);
+
+    updateBankFilters();
+}
+
+function updateBankFilters() {
+
+    const subject =
+        document.getElementById("subjectSelect").value;
+
+    const items = questions.filter(
+        q => q.subject === subject
+    );
+
+    const units = [...new Set(
+        items.map(q => q.unit)
+    )];
+
+    const levels = [...new Set(
+        items.map(q => q.level)
+    )];
+
+    document.getElementById("subjectCount").textContent =
+        subject + " 등록 문제: " + items.length + "문항";
+
+    document.getElementById("unitSelect").innerHTML =
+        '<option value="전체">전체 영역</option>' +
+        units.map(u =>
+            `<option value="${u}">${u}</option>`
+        ).join("");
+
+    document.getElementById("levelSelect").innerHTML =
+        '<option value="전체">전체 난이도</option>' +
+        levels.map(l =>
+            `<option value="${l}">${l}</option>`
+        ).join("");
 }
 
 // 조건별 문제 선택
 
 function startFiltered() {
+
+    const subject =
+        document.getElementById("subjectSelect").value;
 
     const unit =
         document.getElementById("unitSelect").value;
@@ -237,6 +273,8 @@ function startFiltered() {
         document.getElementById("levelSelect").value;
 
     queue = questions.filter(q =>
+
+        q.subject === subject &&
 
         (unit === "전체" || q.unit === unit) &&
 
@@ -253,98 +291,6 @@ function startFiltered() {
 
     showQuestion();
 }
-
-// 전체 문제 연습
-
-function startAll() {
-
-    if (!questions.length) {
-        alert("등록된 문제가 없습니다.");
-        return;
-    }
-
-    queue = [...questions];
-    position = 0;
-
-    showQuestion();
-}
-
-// 문제 화면
-
-function showQuestion() {
-
-    if (position >= queue.length) {
-        stats();
-        return;
-    }
-
-    current = queue[position];
-
-    answered = false;
-
-    render(`
-        <div class="card">
-
-            <span class="badge">${current.subject}</span>
-
-            <span class="badge">${current.unit}</span>
-
-            <span class="badge">${current.level}</span>
-
-            <h3>${position + 1} / ${queue.length} 문항</h3>
-
-            <div class="progress">
-                <div class="progress-bar"
-                style="width:${position / queue.length * 100}%">
-                </div>
-            </div>
-
-            <p>${current.topic}</p>
-
-            <div class="passage">
-                ${current.passage}
-            </div>
-
-            <h3>${current.question}</h3>
-
-            ${current.options.map((option, i) => `
-
-                <button class="option"
-                id="option${i}"
-                onclick="grade(${i})">
-
-                    ${numbers[i]} ${option}
-
-                </button>
-
-            `).join("")}
-
-            <button id="hintButton" onclick="showHint()">
-                💡 힌트 보기
-            </button>
-
-            <div id="hintArea"></div>
-
-            <div id="result"></div>
-
-        </div>
-
-        <button onclick="home()">홈으로</button>
-    `);
-}
-
-// 힌트 제공
-
-function showHint() {
-
-    document.getElementById("hintArea").innerHTML = `
-        <div class="hint">
-            <strong>파란 선생님의 힌트</strong>
-            <p>${current.hint || "지문의 핵심 근거를 찾아보세요."}</p>
-        </div>
-    `;
-}
-
 // 자동 채점
 
 function grade(selected) {
