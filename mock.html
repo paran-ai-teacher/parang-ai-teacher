@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>파란 AI 국어 실전 모의고사</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f1f5f9;
+    font-family: Arial, sans-serif;
+    color: #1e293b;
+    line-height: 1.8;
+}
+
+header {
+    background: #123b80;
+    color: white;
+    text-align: center;
+    padding: 25px 12px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 25px;
+}
+
+header p {
+    margin: 5px 0;
+    font-size: 13px;
+}
+
+.container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 15px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #00000012;
+    margin-bottom: 20px;
+}
+
+.center {
+    text-align: center;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 18px;
+    margin: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.secondary {
+    background: #64748b;
+}
+
+.danger {
+    background: #dc2626;
+}
+
+.timer {
+    font-size: 30px;
+    font-weight: bold;
+    color: #dc2626;
+}
+
+.exam-top {
+    position: static;
+    top: 0;
+    z-index: 10;
+    text-align: center;
+    background: white;
+    border-bottom: 2px solid #dbeafe;
+    padding: 10px;
+}
+
+.passage {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 20px;
+    white-space: pre-wrap;
+    margin-bottom: 20px;
+    overflow-wrap: anywhere;
+}
+
+.option {
+    display: block;
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    margin: 10px 0;
+    cursor: pointer;
+}
+
+.option.selected {
+    background: #dbeafe;
+    border: 2px solid #2563eb;
+}
+
+.option input {
+    margin-right: 10px;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.number-grid {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 5px;
+}
+
+.number-grid button {
+    margin: 0;
+    padding: 10px 2px;
+    background: #e2e8f0;
+    color: #334155;
+    font-size: 14px;
+}
+
+.number-grid button.answered {
+    background: #2563eb;
+    color: white;
+}
+
+.number-grid button.current {
+    outline: 3px solid #f59e0b;
+}
+
+.progress {
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: #2563eb;
+    height: 100%;
+}
+
+.score {
+    font-size: 60px;
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.result-row {
+    border-bottom: 1px solid #e2e8f0;
+    padding: 12px 0;
+}
+
+.correct {
+    color: #15803d;
+}
+
+.wrong {
+    color: #dc2626;
+}
+
+.review {
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 15px 0;
+}
+
+.hidden {
+    display: none;
+}
+
+footer {
+    text-align: center;
+    color: #64748b;
+    padding: 25px;
+    font-size: 13px;
+}
+
+@media(max-width: 600px) {
+
+    .container {
+        margin: 5px auto;
+        padding: 10px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .number-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+
+    header h1 {
+        font-size: 21px;
+    }
+
+    .passage {
+        padding: 12px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>파란 AI 교육연구소</h1>
+
+<p>PARAN AI EDUCATION LAB</p>
+
+<p>국어 실전 모의고사 V1.4</p>
+
+</header>
+
+<div class="container">
+
+<!-- 시험 시작 화면 -->
+
+<section id="startScreen" class="card center">
+
+<h2>국어 실전 모의고사</h2>
+
+<p>2028학년도 수능 대비 학습용</p>
+
+<hr>
+
+<p id="bankCount">문제은행 확인 중...</p>
+
+<p>시험 문항 : 45문항</p>
+
+<p>시험 시간 : 80분</p>
+
+<p>시험 만점 : 100점</p>
+
+<p>시험 종료 후 영역별 학습 진단 제공</p>
+
+<p>
+본 시험은 자체 문제은행을 활용한
+학습용 모의고사입니다.
+</p>
+
+<button id="startButton" onclick="startExam()">
+시험 시작하기
+</button>
+
+<button class="secondary"
+onclick="showHistory()">
+시험 기록
+</button>
+
+<button class="secondary"
+onclick="location.href='index.html'">
+문제은행으로 돌아가기
+</button>
+
+<div id="historyBox"></div>
+
+</section>
+
+<!-- 시험 응시 화면 -->
+
+<section id="examScreen" class="hidden">
+
+<div class="exam-top">
+
+<div>남은 시험 시간</div>
+
+<div id="timer" class="timer">80:00</div>
+
+<div id="progressText"></div>
+
+<div class="progress">
+<div id="progressBar"
+class="progress-bar"></div>
+</div>
+
+</div>
+
+<div class="card">
+
+<div id="questionInfo"></div>
+
+<div id="passage" class="passage"></div>
+
+<h3 id="questionText"></h3>
+
+<div id="options"></div>
+
+<div class="navigation">
+
+<button id="prevButton"
+class="secondary"
+onclick="moveQuestion(-1)">
+이전 문제
+</button>
+
+<button class="secondary"
+onclick="clearAnswer()">
+답안 지우기
+</button>
+
+<button id="nextButton"
+onclick="moveQuestion(1)">
+다음 문제
+</button>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>문항 번호표</h3>
+
+<p>파란색: 응답 완료 / 회색: 미응답</p>
+
+<div id="numberGrid"
+class="number-grid"></div>
+
+<div class="center">
+
+<button class="danger"
+onclick="submitExam(false)">
+시험 제출하기
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- 시험 결과 화면 -->
+
+<section id="resultScreen"
+class="hidden">
+
+<div class="card center">
+
+<h2>모의고사 성적표</h2>
+
+<div id="score" class="score"></div>
+
+<p id="correctCount"></p>
+
+<p id="usedTime"></p>
+
+</div>
+
+<div class="card">
+
+<h3>영역별 성적 분석</h3>
+
+<div id="unitResults"></div>
+
+</div>
+
+<div class="card">
+
+<h3>파란 학습 진단</h3>
+
+<div id="diagnosis"></div>
+
+</div>
+
+<div class="card">
+
+<h3>오답 및 미응답 해설</h3>
+
+<div id="wrongReview"></div>
+
+</div>
+
+<div class="card center">
+
+<button onclick="location.reload()">
+다시 시험 보기
+</button>
+
+<button class="secondary"
+onclick="location.href='index.html'">
+문제은행으로 돌아가기
+</button>
+
+</div>
+
+</section>
+
+</div>
+
+<footer>
+
+파란 AI 교육연구소<br>
+
+경제적 형편이 교육의 기회를
+결정하지 않는 세상.
+
+</footer>
+
+<!-- 기존 국어 문제은행 연결 -->
+
+<script src="questions/korean.js"></script>
+
+<script>
+
+"use strict";
+
+const EXAM_TIME = 80 * 60;
+
+let examQuestions = [];
+let answers = [];
+let currentIndex = 0;
+let remainingTime = EXAM_TIME;
+let deadline = 0;
+let timerId = null;
+let examRunning = false;
+
+const $ = id => document.getElementById(id);
+
+const bank = Array.isArray(window.KOREAN_QUESTIONS)
+    ? window.KOREAN_QUESTIONS
+    : [];
+
+function shuffle(array) {
+
+    const result = [...array];
+
+    for (let i = result.length - 1; i > 0; i--) {
+
+        const j = Math.floor(
+            Math.random() * (i + 1)
+        );
+
+        [result[i], result[j]] =
+        [result[j], result[i]];
+
+    }
+
+    return result;
+
+}
+
+function validQuestion(q) {
+
+    return q &&
+        typeof q.question === "string" &&
+        Array.isArray(q.options) &&
+        q.options.length === 5 &&
+        Number.isInteger(q.answer) &&
+        q.answer >= 0 &&
+        q.answer < 5;
+
+}
+
+const seenIds = new Set();
+
+const validBank = bank.filter(q => {
+
+    if (!validQuestion(q)) return false;
+
+    if (q.id && seenIds.has(q.id)) return false;
+
+    if (q.id) seenIds.add(q.id);
+
+    return true;
+
+});
+
+$("bankCount").textContent =
+    "등록 문제: " + bank.length +
+    "문항 / 사용 가능: " +
+    validBank.length + "문항";
+
+if (validBank.length < 45) {
+
+    $("startButton").disabled = true;
+
+    $("bankCount").textContent +=
+        " — 문제은행 연결을 확인하세요.";
+
+}
+
+// 배점에 맞춰 문제 선택
+
+function makeExam() {
+
+    const twoPoint = shuffle(
+        validBank.filter(q => Number(q.points) === 2)
+    );
+
+    const threePoint = shuffle(
+        validBank.filter(q => Number(q.points) === 3)
+    );
+
+    if (twoPoint.length < 35 ||
+        threePoint.length < 10) {
+
+        alert(
+            "2점 문항 35개와 3점 문항 10개가 필요합니다."
+        );
+
+        return false;
+
+    }
+
+    examQuestions = [
+        ...twoPoint.slice(0, 35),
+        ...threePoint.slice(0, 10)
+    ];
+
+    // 같은 영역과 유사한 지문 번호끼리 배치
+
+    const order = {
+        "화법과 언어": 0,
+        "독서": 1,
+        "독서와 작문": 2,
+        "문학": 3
+    };
+
+    examQuestions.sort((a, b) => {
+
+        const areaDifference =
+            (order[a.unit] ?? 9) -
+            (order[b.unit] ?? 9);
+
+        if (areaDifference !== 0) {
+            return areaDifference;
+        }
+
+        return String(a.id || "").localeCompare(
+            String(b.id || ""),
+            "ko",
+            { numeric: true }
+        );
+
+    });
+
+    return true;
+
+}
+
+// 시험 시작
+
+function startExam() {
+
+    if (examRunning) return;
+
+    if (!makeExam()) return;
+
+    answers = new Array(45).fill(null);
+
+    currentIndex = 0;
+
+    remainingTime = EXAM_TIME;
+
+    deadline = Date.now() + EXAM_TIME * 1000;
+
+    examRunning = true;
+
+    $("startScreen").classList.add("hidden");
+
+    $("examScreen").classList.remove("hidden");
+
+    renderQuestion();
+
+    updateTimer();
+
+    timerId = setInterval(updateTimer, 1000);
+
+}
+
+// 시험 타이머
+
+function updateTimer() {
+
+    if (!examRunning) return;
+
+    remainingTime = Math.max(
+        0,
+        Math.ceil((deadline - Date.now()) / 1000)
+    );
+
+    const minutes = Math.floor(remainingTime / 60);
+
+    const seconds = remainingTime % 60;
+
+    $("timer").textContent =
+        String(minutes).padStart(2, "0") +
+        ":" +
+        String(seconds).padStart(2, "0");
+
+    if (remainingTime <= 0) {
+
+        submitExam(true);
+
+    }
+
+}
+
+// 문제 화면 출력
+
+function renderQuestion() {
+
+    const q = examQuestions[currentIndex];
+
+    $("questionInfo").textContent =
+        (currentIndex + 1) + "번 / " +
+        q.unit + " / " +
+        q.points + "점";
+
+    $("passage").textContent = q.passage || "";
+
+    $("passage").classList.toggle(
+        "hidden", !q.passage
+    );
+
+    $("questionText").textContent = q.question;
+
+    $("options").replaceChildren();
+
+    const symbols = ["①", "②", "③", "④", "⑤"];
+
+    q.options.forEach((option, index) => {
+
+        const label = document.createElement("label");
+
+        label.className = "option";
+
+        if (answers[currentIndex] === index) {
+
+            label.classList.add("selected");
+
+        }
+
+        const input = document.createElement("input");
+
+        input.type = "radio";
+
+        input.name = "answer";
+
+        input.checked =
+            answers[currentIndex] === index;
+
+        input.addEventListener("change", () => {
+
+            answers[currentIndex] = index;
+
+            renderQuestion();
+
+        });
+
+        label.appendChild(input);
+
+        label.appendChild(
+            document.createTextNode(
+                symbols[index] + " " + option
+            )
+        );
+
+        $("options").appendChild(label);
+
+    });
+
+    $("prevButton").disabled = currentIndex === 0;
+
+    $("nextButton").disabled = currentIndex === 44;
+
+    renderNumberGrid();
+
+    updateProgress();
+
+}
+
+// 답안 지우기
+
+function clearAnswer() {
+
+    answers[currentIndex] = null;
+
+    renderQuestion();
+
+}
+
+// 문제 이동
+
+function moveQuestion(direction) {
+
+    const next = currentIndex + direction;
+
+    if (next < 0 || next >= examQuestions.length) {
+
+        return;
+
+    }
+
+    currentIndex = next;
+
+    renderQuestion();
+
+    window.scrollTo(0, 0);
+
+}
+
+function goToQuestion(index) {
+
+    currentIndex = index;
+
+    renderQuestion();
+
+    window.scrollTo(0, 0);
+
+}
+
+// 문항 번호표
+
+function renderNumberGrid() {
+
+    $("numberGrid").replaceChildren();
+
+    examQuestions.forEach((q, index) => {
+
+        const button = document.createElement("button");
+
+        button.textContent =
+            String(index + 1).padStart(2, "0");
+
+        if (answers[index] !== null) {
+
+            button.classList.add("answered");
+
+        }
+
+        if (index === currentIndex) {
+
+            button.classList.add("current");
+
+        }
+
+        button.onclick = () => goToQuestion(index);
+
+        $("numberGrid").appendChild(button);
+
+    });
+
+}
+
+// 진행률
+
+function updateProgress() {
+
+    const completed = answers.filter(
+        a => a !== null
+    ).length;
+
+    $("progressText").textContent =
+        "응답 완료 " + completed +
+        " / 45문항";
+
+    $("progressBar").style.width =
+        (completed / 45 * 100) + "%";
+
+}
+
+// 시험 제출 및 자동 채점
+
+function submitExam(autoSubmit) {
+
+    if (!examRunning) return;
+
+    const unanswered = answers.filter(
+        a => a === null
+    ).length;
+
+    if (!autoSubmit && !confirm(
+        "미응답 문항: " + unanswered +
+        "개\n시험을 제출하시겠습니까?"
+    )) {
+
+        return;
+
+    }
+
+    examRunning = false;
+
+    clearInterval(timerId);
+
+    remainingTime = Math.max(
+        0,
+        Math.ceil((deadline - Date.now()) / 1000)
+    );
+
+    let score = 0;
+
+    let correct = 0;
+
+    const units = {};
+
+    examQuestions.forEach((q, index) => {
+
+        const unit = q.unit || "기타";
+
+        if (!units[unit]) {
+
+            units[unit] = {
+                total: 0,
+                correct: 0
+            };
+
+        }
+
+        units[unit].total++;
+
+        if (answers[index] === q.answer) {
+
+            score += Number(q.points);
+
+            correct++;
+
+            units[unit].correct++;
+
+        }
+
+    });
+
+    const elapsed = EXAM_TIME - remainingTime;
+
+    $("examScreen").classList.add("hidden");
+
+    $("resultScreen").classList.remove("hidden");
+
+    $("score").textContent = score + "점";
+
+    $("correctCount").textContent =
+        "정답 " + correct +
+        " / 45문항 · 미응답 " +
+        unanswered + "문항";
+
+    $("usedTime").textContent =
+        "시험 소요 시간: " +
+        Math.floor(elapsed / 60) + "분 " +
+        elapsed % 60 + "초";
+
+    renderUnitResults(units);
+
+    renderDiagnosis(units);
+
+    renderWrongReview();
+
+    saveHistory(score, correct, units, elapsed);
+
+    window.scrollTo(0, 0);
+
+}
+
+// 영역별 성적 분석
+
+function renderUnitResults(units) {
+
+    $("unitResults").replaceChildren();
+
+    Object.entries(units).forEach(([unit, data]) => {
+
+        const rate = Math.round(
+            data.correct / data.total * 100
+        );
+
+        const row = document.createElement("div");
+
+        row.className = "result-row";
+
+        row.textContent =
+            unit + " : " +
+            data.correct + "/" + data.total +
+            "문항 (" + rate + "%)";
+
+        const progress = document.createElement("div");
+
+        progress.className = "progress";
+
+        const bar = document.createElement("div");
+
+        bar.className = "progress-bar";
+
+        bar.style.width = rate + "%";
+
+        progress.appendChild(bar);
+
+        row.appendChild(progress);
+
+        $("unitResults").appendChild(row);
+
+    });
+
+}
+
+// 자동 학습 진단
+
+function renderDiagnosis(units) {
+
+    const ranked = Object.entries(units)
+        .map(([unit, data]) => ({
+
+            unit,
+
+            rate: Math.round(
+                data.correct / data.total * 100
+            )
+
+        }))
+        .sort((a, b) => a.rate - b.rate);
+
+    const weakest = ranked[0];
+
+    const strongest = ranked[ranked.length - 1];
+
+    const recommendations = {
+
+        "독서":
+        "문단별 핵심 내용과 조건 관계를 정리하고 추론 문제를 복습하세요.",
+
+        "문학":
+        "화자의 태도, 인물의 심리 변화, 표현의 효과를 작품의 근거와 연결하세요.",
+
+        "화법과 언어":
+        "발화의 목적과 의사소통 전략, 문법 개념을 구분하여 복습하세요.",
+
+        "독서와 작문":
+        "자료의 신뢰성, 논증의 타당성, 글의 수정 전략을 집중적으로 학습하세요."
+
+    };
+
+    if (weakest.rate === 100) {
+
+        $("diagnosis").textContent =
+            "모든 출제 영역에서 정답률 100%를 기록했습니다. " +
+            "새로운 지문과 고난도 문항에 도전해 보세요.";
+
+        return;
+
+    }
+
+    $("diagnosis").textContent =
+        "이번 시험에서 가장 낮은 정답률을 보인 영역은 " +
+        weakest.unit + "(" + weakest.rate + "%)입니다. " +
+        "가장 높은 정답률을 보인 영역은 " +
+        strongest.unit + "(" + strongest.rate + "%)입니다. " +
+        (recommendations[weakest.unit] ||
+        "틀린 문제의 해설을 복습하세요.") +
+        " 이 진단은 이번 시험의 정답률을 기반으로 합니다.";
+
+}
+
+// 오답 해설
+
+function renderWrongReview() {
+
+    $("wrongReview").replaceChildren();
+
+    let count = 0;
+
+    examQuestions.forEach((q, index) => {
+
+        if (answers[index] === q.answer) return;
+
+        count++;
+
+        const box = document.createElement("details");
+
+        box.className = "review";
+
+        const title = document.createElement("summary");
+
+        title.className = "wrong";
+
+        title.textContent =
+            (index + 1) + "번 — " +
+            (q.topic || q.unit);
+
+        box.appendChild(title);
+
+        const texts = [
+
+            q.passage || "",
+
+            q.question,
+
+            ...q.options.map((option, i) =>
+                (i + 1) + ". " + option
+            ),
+
+            "나의 답: " +
+            (answers[index] === null
+                ? "미응답"
+                : answers[index] + 1 + "번"),
+
+            "정답: " + (q.answer + 1) + "번",
+
+            "해설: " +
+            (q.explanation || "해설 준비 중"),
+
+            ...(Array.isArray(q.analysis)
+                ? q.analysis.map((a, i) =>
+                    (i + 1) + "번 선택지 분석: " + a
+                )
+                : [])
+
+        ];
+
+        texts.forEach(value => {
+
+            const p = document.createElement("p");
+
+            p.style.whiteSpace = "pre-wrap";
+
+            p.textContent = value;
+
+            box.appendChild(p);
+
+        });
+
+        $("wrongReview").appendChild(box);
+
+    });
+
+    if (count === 0) {
+
+        $("wrongReview").textContent =
+            "모든 문제를 맞혔습니다.";
+
+    }
+
+}
+
+// 시험 기록 저장
+
+function getHistory() {
+
+    try {
+
+        const data = JSON.parse(
+            localStorage.getItem(
+                "paranMockHistory"
+            ) || "[]"
+        );
+
+        return Array.isArray(data) ? data : [];
+
+    } catch {
+
+        return [];
+
+    }
+
+}
+
+function saveHistory(score, correct, units, elapsed) {
+
+    const history = getHistory();
+
+    history.unshift({
+
+        date: new Date().toLocaleString("ko-KR"),
+
+        score,
+
+        correct,
+
+        units,
+
+        elapsed
+
+    });
+
+    try {
+
+        localStorage.setItem(
+            "paranMockHistory",
+            JSON.stringify(history.slice(0, 100))
+        );
+
+    } catch {
+
+        alert("시험 기록을 저장하지 못했습니다.");
+
+    }
+
+}
+
+// 이전 시험 기록 보기
+
+function showHistory() {
+
+    const history = getHistory();
+
+    $("historyBox").replaceChildren();
+
+    const title = document.createElement("h3");
+
+    title.textContent = "나의 시험 기록";
+
+    $("historyBox").appendChild(title);
+
+    if (history.length === 0) {
+
+        const p = document.createElement("p");
+
+        p.textContent = "아직 시험 기록이 없습니다.";
+
+        $("historyBox").appendChild(p);
+
+        return;
+
+    }
+
+    history.forEach(record => {
+
+        const row = document.createElement("div");
+
+        row.className = "result-row";
+
+        row.textContent =
+            record.date + " / " +
+            record.score + "점 / 정답 " +
+            record.correct + "문항";
+
+        $("historyBox").appendChild(row);
+
+    });
+
+}
+
+// 시험 도중 실수로 페이지를 닫는 경우 경고
+
+window.addEventListener("beforeunload", event => {
+
+    if (examRunning) {
+
+        event.preventDefault();
+
+        event.returnValue = "";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
