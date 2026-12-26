@@ -1033,3 +1033,62 @@ function finishStudy() {
         </div>
     `);
 }
+// ========================================
+// PARAN AI TEACHER V1.5.2
+// 수학 수식 자동 출력 기능
+// ========================================
+
+let paranMathTimer;
+
+function renderMath() {
+
+    clearTimeout(paranMathTimer);
+
+    paranMathTimer = setTimeout(async () => {
+
+        try {
+
+            if (!window.MathJax ||
+                !window.MathJax.startup ||
+                !window.MathJax.typesetPromise) {
+                return;
+            }
+
+            await window.MathJax.startup.promise;
+
+            mathObserver.disconnect();
+
+            try {
+
+                MathJax.typesetClear([screen]);
+
+                await MathJax.typesetPromise([screen]);
+
+            } finally {
+
+                mathObserver.observe(screen, {
+                    childList: true,
+                    subtree: true
+                });
+
+            }
+
+        } catch (error) {
+
+            console.warn("수식 출력 오류:", error);
+
+        }
+
+    }, 80);
+}
+
+const mathObserver = new MutationObserver(renderMath);
+
+mathObserver.observe(screen, {
+    childList: true,
+    subtree: true
+});
+
+window.addEventListener("load", renderMath);
+
+renderMath();
